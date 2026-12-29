@@ -1,11 +1,13 @@
 class Omlx < Formula
   desc "LLM inference server optimized for Apple Silicon"
-  homepage "https://github.com/jundot/omlx"
-  url "https://github.com/jundot/omlx/archive/refs/tags/v0.8.8.tar.gz"
-  sha256 "5449a023373eacbd482f59f397f0b0229b0d4af9ed1d70082cf978d008706147"
+  homepage "https://github.com/pandysp/omlx"
+  url "https://github.com/pandysp/omlx/archive/refs/tags/v0.8.9-studio.2.tar.gz"
+  version "0.8.9"
+  sha256 "e52e1909ad96c6e99757d77fcf05b394db757d9cdd1382e443a6fc08b6dbd54d"
   license "Apache-2.0"
+  revision 2
 
-  head "https://github.com/jundot/omlx.git", branch: "main"
+  head "https://github.com/pandysp/omlx.git", branch: "studio"
 
   option "with-custom-kernel",
          "Build native custom kernels for Bonsai, GLM-5.2, MiniMax M3 and Qwen3.5/3.6/4 acceleration"
@@ -106,7 +108,7 @@ class Omlx < Formula
 
             rm -f "${TMPDIR:-/tmp}/xcrun_db"
 
-          Otherwise install omlx without the custom kernels: brew install omlx
+          Otherwise install omlx without the custom kernels: brew install pandysp/omlx/omlx
         EOS
       end
 
@@ -174,7 +176,7 @@ class Omlx < Formula
       GLM-5.2, MiniMax M3, Bonsai, Qwen3.5/3.6/4 and other models run on much slower
       generic paths and use more memory. To build the kernels (needs full Xcode with
       the Metal toolchain):
-        brew reinstall jundot/omlx/omlx --with-custom-kernel
+        brew reinstall pandysp/omlx/omlx --with-custom-kernel
     EOS
   end
 
@@ -184,7 +186,7 @@ class Omlx < Formula
       GLM-5.2, MiniMax M3, Bonsai, Qwen3.5/3.6/4 and other models fall back to much
       slower generic paths and use more memory (GLM-5.2 prefill is about 30x slower).
       Install with the kernels instead (needs full Xcode with the Metal toolchain):
-        brew install jundot/omlx/omlx --with-custom-kernel
+        brew install pandysp/omlx/omlx --with-custom-kernel
     EOS
     print "Install without the custom kernels and accept the slower speed? [y/N] (cancels in 30s) "
     $stdout.flush
@@ -195,9 +197,9 @@ class Omlx < Formula
 
     odie <<~EOS
       Installation cancelled. Install with the custom kernels:
-        brew install jundot/omlx/omlx --with-custom-kernel
+        brew install pandysp/omlx/omlx --with-custom-kernel
       To install without them from a script, answer the prompt on stdin:
-        echo y | brew install jundot/omlx/omlx
+        echo y | brew install pandysp/omlx/omlx
     EOS
   end
 
